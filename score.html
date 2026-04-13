@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生物医学 Benchmark 官方成绩汇总</title>
+<style>
+  :root {
+    --bg: #f0f4f8;
+    --surface: #ffffff;
+    --surface2: #f8fafc;
+    --border: #e2e8f0;
+    --border2: #cbd5e1;
+    --accent: #4361ee;
+    --accent2: #7c3aed;
+    --green: #059669;
+    --yellow: #d97706;
+    --red: #dc2626;
+    --orange: #ea580c;
+    --cyan: #0891b2;
+    --text: #1e293b;
+    --text-muted: #475569;
+    --text-dim: #94a3b8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', 'PingFang SC', 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: linear-gradient(135deg, #ffffff 0%, #eef2ff 50%, #faf5ff 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 32px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(67,97,238,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -50px; right: 8%;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(124,58,237,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-inner { max-width: 1400px; margin: 0 auto; position: relative; }
+  .header-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(67,97,238,0.08);
+    border: 1px solid rgba(67,97,238,0.2);
+    color: var(--accent);
+    font-size: 11px; font-weight: 600; letter-spacing: 1px;
+    padding: 4px 10px; border-radius: 20px; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .header h1 {
+    font-size: 26px; font-weight: 800;
+    background: linear-gradient(135deg, #1e293b 0%, #4361ee 60%, #7c3aed 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+  .header-sub {
+    color: var(--text-muted); font-size: 13px;
+    display: flex; gap: 24px; flex-wrap: wrap; margin-top: 6px;
+  }
+  .header-sub span { display: flex; align-items: center; gap: 5px; }
+
+  /* ── Nav pills ── */
+  .nav-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    overflow-x: auto;
+  }
+  .nav-inner {
+    max-width: 1400px; margin: 0 auto;
+    display: flex; gap: 4px; padding: 8px 0;
+  }
+  .nav-pill {
+    flex-shrink: 0;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-decoration: none;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .nav-pill:hover { color: var(--text); background: var(--surface2); border-color: var(--border); }
+  .nav-pill.active { color: var(--accent); background: rgba(67,97,238,0.08); border-color: rgba(67,97,238,0.25); }
+
+  /* ── Main layout ── */
+  .main { max-width: 1400px; margin: 0 auto; padding: 28px 32px; }
+
+  /* ── Section card ── */
+  .bm-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.04);
+    transition: box-shadow .2s, border-color .2s;
+  }
+  .bm-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.06); border-color: var(--border2); }
+
+  .card-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    padding: 18px 22px 14px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap; gap: 12px;
+    background: var(--surface2);
+  }
+  .card-header-left { display: flex; align-items: flex-start; gap: 12px; }
+
+  .card-num {
+    width: 34px; height: 34px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .card-title { font-size: 16px; font-weight: 700; color: var(--text); }
+  .card-meta { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+
+  /* Link buttons */
+  .card-links { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; margin-top: 5px; }
+  .link-btn {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 11px; font-weight: 500;
+    text-decoration: none;
+    border: 1px solid;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .link-btn:hover { opacity: 0.8; transform: translateY(-1px); }
+  .link-arxiv { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+  .link-hf    { background: #fefce8; color: #a16207; border-color: #fde68a; }
+  .link-gh    { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+  .link-lb    { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+
+  .card-badges { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .badge {
+    padding: 2px 9px; border-radius: 12px;
+    font-size: 11px; font-weight: 500;
+    border: 1px solid;
+  }
+  .badge-blue   { background: rgba(67,97,238,0.07);  color: #3730a3; border-color: rgba(67,97,238,0.2); }
+  .badge-green  { background: rgba(5,150,105,0.07);  color: #065f46; border-color: rgba(5,150,105,0.2); }
+  .badge-purple { background: rgba(124,58,237,0.07); color: #5b21b6; border-color: rgba(124,58,237,0.2); }
+  .badge-orange { background: rgba(234,88,12,0.07);  color: #9a3412; border-color: rgba(234,88,12,0.2); }
+  .badge-cyan   { background: rgba(8,145,178,0.07);  color: #164e63; border-color: rgba(8,145,178,0.2); }
+  .badge-yellow { background: rgba(217,119,6,0.07);  color: #78350f; border-color: rgba(217,119,6,0.2); }
+
+  .card-body { padding: 18px 22px; }
+
+  /* ── Info boxes ── */
+  .info-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .info-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    flex: 1; min-width: 150px;
+  }
+  .info-label { font-size: 10px; text-transform: uppercase; letter-spacing: .8px; color: var(--text-dim); margin-bottom: 3px; }
+  .info-value { font-size: 19px; font-weight: 700; }
+  .info-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+  /* ── Tables ── */
+  .table-wrap { overflow-x: auto; border-radius: 9px; border: 1px solid var(--border); margin-bottom: 14px; }
+  .table-title { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .7px; margin-bottom: 7px; }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { background: #f8fafc; }
+  th {
+    padding: 8px 11px;
+    text-align: left;
+    font-size: 11px; font-weight: 600;
+    color: var(--text-dim); text-transform: uppercase; letter-spacing: .6px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 7px 11px;
+    font-size: 12px;
+    border-top: 1px solid rgba(226,232,240,0.7);
+    white-space: nowrap;
+    color: var(--text);
+  }
+  tbody tr { transition: background .12s; }
+  tbody tr:hover { background: #f8fafc; }
+  tbody tr:first-child td { border-top: none; }
+
+  .rank { color: var(--text-dim); font-size: 11px; }
+  .bold { font-weight: 700; }
+
+  /* Score coloring */
+  .s-top  { color: #6d28d9; font-weight: 700; }
+  .s-high { color: #047857; font-weight: 600; }
+  .s-mid  { color: #b45309; }
+  .s-low  { color: #475569; }
+  .s-base { color: #dc2626; font-style: italic; }
+
+  .highlight-row td { background: rgba(67,97,238,0.04); }
+  .sota-row td { background: rgba(109,40,217,0.04); }
+  .sota-row td:first-child { border-left: 3px solid #7c3aed; }
+
+  /* ── Insight box ── */
+  .insight {
+    background: rgba(67,97,238,0.05);
+    border: 1px solid rgba(67,97,238,0.15);
+    border-radius: 9px;
+    padding: 10px 14px;
+    font-size: 12px; color: var(--text-muted);
+    margin-top: 14px;
+    display: flex; gap: 9px; align-items: flex-start;
+  }
+  .insight-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── Two-col grid ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* Color themes per card */
+  .theme-blue   .card-num { background: rgba(67,97,238,0.1);   color: #4338ca; }
+  .theme-purple .card-num { background: rgba(124,58,237,0.1);  color: #7c3aed; }
+  .theme-green  .card-num { background: rgba(5,150,105,0.1);   color: #059669; }
+  .theme-orange .card-num { background: rgba(234,88,12,0.1);   color: #ea580c; }
+  .theme-cyan   .card-num { background: rgba(8,145,178,0.1);   color: #0891b2; }
+  .theme-rose   .card-num { background: rgba(225,29,72,0.1);   color: #e11d48; }
+  .theme-yellow .card-num { background: rgba(217,119,6,0.1);   color: #d97706; }
+  .theme-teal   .card-num { background: rgba(13,148,136,0.1);  color: #0d9488; }
+  .theme-indigo .card-num { background: rgba(79,70,229,0.1);   color: #4f46e5; }
+  .theme-fuchsia .card-num { background: rgba(192,38,211,0.1); color: #c026d3; }
+
+  /* Section label */
+  .section-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .8px; color: var(--text-dim); margin-bottom: 7px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* footer */
+  .footer {
+    text-align: center; padding: 36px 32px;
+    color: var(--text-dim); font-size: 12px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-tag">
+      <span class="dot"></span>
+      生物医学 · AI 评测基准
+    </div>
+    <h1>10 × Benchmark 官方成绩汇总</h1>
+    <div class="header-sub">
+      <span>📋 整理自各 Benchmark 官方论文 / 排行榜</span>
+      <span>📅 数据截至 2026-03-19</span>
+      <span>🧬 领域：Biology · Chemistry · Health · Life Science</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<div class="nav-bar">
+  <div class="nav-inner">
+    <a class="nav-pill active" href="#bm01">01 MMLU-Pro</a>
+    <a class="nav-pill" href="#bm02">02 GPQA</a>
+    <a class="nav-pill" href="#bm03">03 FrontierScience</a>
+    <a class="nav-pill" href="#bm04">04 ATLAS</a>
+    <a class="nav-pill" href="#bm05">05 HLE</a>
+    <a class="nav-pill" href="#bm06">06 Deep-Principle SDE</a>
+    <a class="nav-pill" href="#bm07">07 SciAgentGYM</a>
+    <a class="nav-pill" href="#bm08">08 SciPredict</a>
+    <a class="nav-pill" href="#bm09">09 LAB-Bench</a>
+    <a class="nav-pill" href="#bm10">10 BioProBench</a>
+  </div>
+</div>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<div class="main">
+
+  <!-- ─── 01 MMLU-Pro ─── -->
+  <div class="bm-card theme-blue" id="bm01">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-num">01</div>
+        <div>
+          <div class="card-title">MMLU-Pro</div>
+          <div class="card-meta">TIGER-AI-Lab · NeurIPS 2024</div>
+          <div class="card-links">
+            <a class="link-btn link-arxiv" href="https://arxiv.org/abs/2406.01574" target="_blank">📄 arXiv</a>
+            <a class="link-btn link-gh"    href="https://github.com/TIGER-AI-Lab/MMLU-Pro" target="_blank">⌥ GitHub</a>
+            <a class="link-btn link-hf"    href="https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro" target="_blank">🤗 HF Dataset</a>
+            <a class="link-btn link-lb"    href="https://huggingface.co/spaces/TIGER-Lab/MMLU-Pro" target="_blank">🏆 Leaderboard</a>
+          </div>
+        </div>
+      </div>
+      <div class="card-badges">
+        <span class="badge badge-blue">Accuracy (10选1)</span>
+        <span class="badge badge-green">12,032 题 · 14 学科</span>
+        <span class="badge badge-purple">我们子集: 2,682 条</span>
+        <span class="badge badge-orange">随机基线 10%</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="info-row">
+        <div class="info-box">
+          <div class="info-label">SOTA (2026-03)</div>
+          <div class="info-value" style="color:#6d28d9">88.0%</div>
+          <div class="info-sub">MiniMax M2.1 · Overall</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">论文基准 GPT-4o</div>
+          <div class="info-value" style="color:#047857">72.6%</div>
+          <div class="info-sub">2024论文 · Overall</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">子集参考 (Bio)</div>
+          <div class="info-value" style="color:#b45309">71.0%</div>
+          <div class="info-sub">Claude-3-Haiku · Biology</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">子集参考 (Chem)</div>
+          <div class="info-value" style="color:#ea580c">27.4%</div>
+          <div class="info-sub">Claude-3-Haiku · Chemistry</div>
+        </div>
+      </div>
+
+      <div class="section-label">当前排行榜 Top 10（全集 Overall，2026-03）</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>模型</th><th>Overall</th></tr></thead>
+          <tbody>
+            <tr class="sota-row"><td class="rank">1</td><td class="bold">MiniMax M2.1</td><td class="s-top">88.0%</td></tr>
+            <tr><td class="rank">2</td><td>Qwen3.5-397B-A17B</td><td class="s-top">87.8%</td></tr>
+            <tr><td class="rank">3</td><td>Kimi K2.5</td><td class="s-top">87.1%</td></tr>
+            <tr><td class="rank">4</td><td>ERNIE 5.0</td><td class="s-top">87.0%</td></tr>
+            <tr><td class="rank">5</td><td>Qwen3.5-122B-A10B</td><td class="s-high">86.7%</td></tr>
+            <tr><td class="rank">6</td><td>Qwen3.5-27B</td><td class="s-high">86.1%</td></tr>
+            <tr><td class="rank">7</td><td>Qwen3.5-35B-A3B</td><td class="s-high">85.3%</td></tr>
+            <tr><td class="rank">8</td><td>DeepSeek-V3.2-Exp / R1-0528</td><td class="s-high">85.0%</td></tr>
+            <tr class="highlight-row"><td class="rank">—</td><td>Claude-3.5-Sonnet (Oct 2024)</td><td class="s-mid">77.6%</td></tr>
+            <tr class="highlight-row"><td class="rank">—</td><td>GPT-4o</td><td class="s-mid">74.7%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-label">Bio / Chemistry / Health 分类（官方Leaderboard，开源模型）</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>模型</th><th>Overall</th><th>Biology</th><th>Chemistry</th><th>Health</th></tr></thead>
+          <tbody>
+            <tr class="sota-row"><td class="bold">Claude-3-Haiku</td><td>42.3%</td><td class="s-high">71.0%</td><td class="s-low">27.4%</td><td class="s-mid">53.1%</td></tr>
+            <tr><td>Llama-3-8B-Instruct</td><td>41.0%</td><td class="s-mid">66.5%</td><td class="s-low">28.0%</td><td class="s-mid">49.0%</td></tr>
+            <tr><td>EXAONE-3.5-2.4B</td><td>39.1%</td><td class="s-mid">65.4%</td><td class="s-low">31.7%</td><td>38.5%</td></tr>
+            <tr><td>WizardLM-2-8x22B</td><td>39.2%</td><td class="s-mid">62.3%</td><td>37.7%</td><td>48.5%</td></tr>
+            <tr><td>Mixtral-8x7B</td><td>41.0%</td><td class="s-mid">62.1%</td><td class="s-low">28.8%</td><td>46.7%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="insight">
+        <span class="insight-icon">💡</span>
+        <span><strong>规律：</strong>Biology 普遍高于 Overall (+10~20pp)，Chemistry 普遍低于 Overall (-10~20pp)。大模型闭源 Bio/Chem/Health 分类成绩官方未公开。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 02 GPQA ─── -->
+  <div class="bm-card theme-purple" id="bm02">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-num">02</div>
+        <div>
+          <div class="card-title">GPQA Diamond</div>
+          <div class="card-meta">Rein et al. · COLM 2024</div>
+          <div class="card-links">
+            <a class="link-btn link-arxiv" href="https://arxiv.org/abs/2311.12022" target="_blank">📄 arXiv</a>
+            <a class="link-btn link-gh"    href="https://github.com/idavidrein/gpqa" target="_blank">⌥ GitHub</a>
+            <a class="link-btn link-hf"    href="https://huggingface.co/datasets/Idavidrein/gpqa" target="_blank">🤗 HF Dataset</a>
+            <a class="link-btn link-lb"    href="https://llm-stats.com" target="_blank">🏆 llm-stats</a>
+          </div>
+        </div>
+      </div>
+      <div class="card-badges">
+        <span class="badge badge-purple">Accuracy (4选1)</span>
+        <span class="badge badge-green">Diamond 198 题</span>
+        <span class="badge badge-blue">我们子集: Bio+Chem 112 题</span>
+        <span class="badge badge-orange">随机基线 25%</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="info-row">
+        <div class="info-box">
+          <div class="info-label">SOTA (2026-03)</div>
+          <div class="info-value" style="color:#6d28d9">94.3%</div>
+          <div class="info-sub">Gemini 3.1 Pro · Diamond</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">人类博士专家</div>
+          <div class="info-value" style="color:#ea580c">69.7%</div>
+          <div class="info-sub">领域专家 · Diamond</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Claude Opus 4.6</div>
+          <div class="info-value" style="color:#047857">91.3%</div>
+          <div class="info-sub">排名 #6</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">GPT-4 (原版 2023)</div>
+          <div class="info-value" style="color:#94a3b8">~39%</div>
+          <div class="info-sub">论文基线</div>
+        </div>
+      </div>
+
+      <div class="section-label">当前排行榜（GPQA Diamond 全集，2026-03）</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>模型</th><th>GPQA Diamond</th></tr></thead>
+          <tbody>
+            <tr class="sota-row"><td class="rank">1</td><td class="bold">Gemini 3.1 Pro</td><td class="s-top">94.3%</td></tr>
+            <tr><td class="rank">2</td><td>GPT-5.2 Pro</td><td class="s-top">93.2%</td></tr>
+            <tr><td class="rank">3</td><td>GPT-5.4</td><td class="s-top">92.8%</td></tr>
+            <tr><td class="rank">4</td><td>GPT-5.2</td><td class="s-top">92.4%</td></tr>
+            <tr><td class="rank">5</td><td>Gemini 3 Pro</td><td class="s-top">91.9%</td></tr>
+            <tr class="highlight-row"><td class="rank">6</td><td>Claude Opus 4.6</td><td class="s-top">91.3%</td></tr>
+            <tr class="highlight-row"><td class="rank">8</td><td>Claude Sonnet 4.6</td><td class="s-top">89.9%</td></tr>
+            <tr><td class="rank">10</td><td>Qwen3.5-397B-A17B / Grok-4 Heavy</td><td class="s-high">88.4%</td></tr>
+            <tr><td class="rank">31</td><td>Claude 3.7 Sonnet</td><td class="s-high">84.8%</td></tr>
+            <tr><td class="rank">39</td><td>o3</td><td class="s-high">83.3%</td></tr>
+            <tr><td class="rank">70</td><td>Claude Sonnet 4</td><td class="s-mid">75.4%</td></tr>
+            <tr><td class="rank" style="color:#dc2626">人类专家</td><td style="color:#dc2626;font-weight:600">博士领域专家</td><td class="s-base">69.7%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="insight">
+        <span class="insight-icon">⚠️</span>
+        <span>我们子集（112 题 Bio+Chem）<strong>官方无对应分类成绩</strong>。全榜共 197 个模型，平均分 64.2%。顶尖模型已大幅超越人类博士专家水平。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 03 FrontierScience ─── -->
+  <div class="bm-card theme-green" id="bm03">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-num">03</div>
+        <div>
+          <div class="card-title">FrontierScience</div>
+          <div class="card-meta">OpenAI · 2025</div>
+          <div class="card-links">
+            <a class="link-btn link-arxiv" href="https://arxiv.org/abs/2601.21165" target="_blank">📄 arXiv</a>
+            <a class="link-btn link-hf"    href="https://huggingface.co/datasets/openai/frontierscience" target="_blank">🤗 HF Dataset</a>
+          </div>
+        </div>
+      </div>
+      <div class="card-badges">
+        <span class="badge badge-green">Accuracy</span>
+        <span class="badge badge-blue">Olympiad + Research 双轨</span>
+        <span class="badge badge-purple">我们子集: 90 条 (Bio+Chem)</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="info-row">
+        <div class="info-box">
+          <div class="info-label">Olympiad SOTA (Chem)</div>
+          <div class="info-value" style="color:#6d28d9">89.0%</div>
+          <div class="info-sub">GPT-5.2 · Chemistry</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Olympiad SOTA (Bio)</div>
+          <div class="info-value" style="color:#047857">43.5%</div>
+          <div class="info-sub">GPT-5.2 · Biology</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Research SOTA (Bio)</div>
+          <div class="info-value" style="color:#b45309">32.8%</div>
+          <div class="info-sub">GPT-5.2 · Biology</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Research SOTA (Chem)</div>
+          <div class="info-value" style="color:#ea580c">33.7%</div>
+          <div class="info-sub">GPT-5.2 · Chemistry</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="section-label">Olympiad Track — Bio / Chem / Physics</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>模型</th><th>Biology</th><th>Chemistry</th><th>Physics</th></tr></thead>
+              <tbody>
+                <tr class="sota-row"><td class="bold">GPT-5.2</td><td class="s-mid">43.5%</td><td class="s-top">89.0%</td><td class="s-high">74.3%</td></tr>
+                <tr><td>Gemini 3 Pro</td><td class="s-mid">41.0%</td><td class="s-top">85.6%</td><td class="s-high">75.5%</td></tr>
+                <tr><td>Claude Opus 4.5</td><td class="s-low">24.0%</td><td class="s-top">81.8%</td><td class="s-high">72.5%</td></tr>
+                <tr><td>GPT-5</td><td class="s-low">35.5%</td><td class="s-top">81.5%</td><td class="s-mid">67.0%</td></tr>
+                <tr><td>GPT-5.1</td><td class="s-low">33.5%</td><td class="s-top">82.4%</td><td class="s-mid">67.4%</td></tr>
+                <tr><td>OpenAI o3</td><td class="s-low">30.0%</td><td class="s-high">76.1%</td><td class="s-mid">59.0%</td></tr>
+                <tr><td>Grok 4</td><td class="s-low">33.0%</td><td class="s-high">73.2%</td><td class="s-mid">67.2%</td></tr>
+                <tr><td>OpenAI o4-mini</td><td class="s-mid">41.5%</td><td class="s-mid">71.5%</td><td class="s-mid">57.8%</td></tr>
+                <tr><td>GPT-4o</td><td class="s-base">3.0%</td><td class="s-base">12.4%</td><td class="s-base">14.1%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Research Track — Bio / Chem / Physics</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>模型</th><th>Biology</th><th>Chemistry</th><th>Physics</th></tr></thead>
+              <tbody>
+                <tr class="sota-row"><td class="bold">GPT-5.2</td><td class="s-low">32.8%</td><td class="s-low">33.7%</td><td class="s-base">9.0%</td></tr>
+                <tr><td>GPT-5</td><td class="s-low">29.3%</td><td class="s-low">34.0%</td><td class="s-base">12.3%</td></tr>
+                <tr><td>GPT-5.1</td><td class="s-base">23.8%</td><td class="s-base">27.5%</td><td class="s-base">6.8%</td></tr>
+                <tr><td>Claude Opus 4.5</td><td class="s-base">17.0%</td><td class="s-base">26.8%</td><td class="s-base">8.7%</td></tr>
+                <tr><td>Grok 4</td><td class="s-base">14.5%</td><td class="s-base">25.0%</td><td class="s-base">8.3%</td></tr>
+                <tr><td>Gemini 3 Pro</td><td class="s-base">6.0%</td><td class="s-base">26.5%</td><td class="s-base">4.8%</td></tr>
+                <tr><td>OpenAI o3</td><td class="s-base">16.2%</td><td class="s-base">19.2%</td><td class="s-base">6.8%</td></tr>
+                <tr><td>GPT-4o</td><td class="s-base">0.3%</td><td class="s-base">0.8%</td><td class="s-base">0.2%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="insight">
+        <span class="insight-icon">💡</span>
+        <span><strong>学科规律：</strong>Olympiad Chemistry 最易高分，Biology 各模型差异最大（3%~43.5%）。Research 难度极高，Physics 最难（顶尖模型仅 9%~12%）。我们子集排除 Physics，Olympiad 预计低于全集，Research 略高于全集。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 04 ATLAS ─── -->
+  <div class="bm-card theme-orange" id="bm04">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-num">04</div>
+        <div>
+          <div class="card-title">ATLAS</div>
+          <div class="card-meta">open-compass / OpenCompass</div>
+          <div class="card-links">
+            <a class="link-btn link-arxiv" href="https://arxiv.org/abs/2511.14366" target="_blank">📄 arXiv</a>
+            <a class="link-btn link-gh"    href="https://github.com/open-compass/ATLAS" target="_blank">⌥ GitHub</a>
+            <a class="link-btn link-hf"    href="https://huggingface.co/datasets/opencompass/ATLAS" target="_blank">🤗 HF Dataset</a>
+          </div>
+        </div>
+      </div>
+      <div class="card-badges">
+        <span class="badge badge-orange">Accuracy + mG-Pass@K</span>
+        <span class="badge badge-green">798 题 · 7 学科</span>
+        <span class="badge badge-blue">我们子集: 219 条 (Bio+Chem)</span>
+        <span class="badge badge-cyan">LLM Judge: o4-mini</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="info-row">
+        <div class="info-box">
+          <div class="info-label">SOTA (Val, 全集)</div>
+          <div class="info-value" style="color:#6d28d9">42.9%</div>
+          <div class="info-sub">GPT-5-High · Validation</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">SOTA (Test, 全集)</div>
+          <div class="info-value" style="color:#047857">43.8%</div>
+          <div class="info-sub">GPT-5 · Test</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Bio 最高 (近似)</div>
+          <div class="info-value" style="color:#b45309">~49%</div>
+          <div class="info-sub">GPT-5 · Biology</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Chem 最高 (近似)</div>
+          <div class="info-value" style="color:#ea580c">~42%</div>
+          <div class="info-sub">GPT-5 · Chemistry</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="section-label">Validation Set 排行榜 (Accuracy + mG-Pass)</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>模型</th><th>Accuracy</th><th>mG-P@2</th><th>mG-P@4</th></tr></thead>
+              <tbody>
+                <tr class="sota-row"><td class="rank">1</td><td class="bold">GPT-5-High</td><td class="s-top">42.9%</td><td>34.7%</td><td>32.1%</td></tr>
+                <tr><td class="rank">2</td><td>Gemini-2.5-Pro</td><td class="s-mid">35.3%</td><td>25.3%</td><td>23.4%</td></tr>
+                <tr><td class="rank">3</td><td>Grok-4</td><td class="s-mid">34.1%</td><td>25.8%</td><td>24.1%</td></tr>
+                <tr><td class="rank">4</td><td>o3-High</td><td class="s-mid">33.8%</td><td>24.0%</td><td>22.3%</td></tr>
+                <tr><td class="rank">5</td><td>DeepSeek-R1-0528</td><td class="s-low">26.4%</td><td>16.1%</td><td>14.1%</td></tr>
+                <tr><td class="rank">6</td><td>Qwen3-235B-A22B-2507</td><td class="s-low">26.1%</td><td>18.4%</td><td>16.9%</td></tr>
+                <tr><td class="rank">8</td><td>DeepSeek-V3.1</td><td class="s-low">25.3%</td><td>16.3%</td><td>15.0%</td></tr>
+                <tr><td class="rank">9</td><td>o4-mini</td><td class="s-low">22.4%</td><td>15.1%</td><td>13.5%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Bio / Chemistry 分学科 (Fig.7 近似读数, Val)</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>模型</th><th>Biology</th><th>Chemistry</th></tr></thead>
+              <tbody>
+                <tr class="sota-row"><td class="bold">GPT-5</td><td class="s-mid">~49%</td><td class="s-mid">~42%</td></tr>
+                <tr><td>o3</td><td class="s-low">~36%</td><td class="s-mid">~40%</td></tr>
+                <tr><td>Gemini-2.5-Pro</td><td class="s-low">~37%</td><td class="s-low">~39%</td></tr>
+                <tr><td>Grok-4</td><td class="s-low">~28%</td><td class="s-low">~34%</td></tr>
+                <tr><td>DeepSeek-R1-0528</td><td class="s-base">~23%</td><td class="s-base">~27%</td></tr>
+                <tr><td>DeepSeek-V3.1</td><td class="s-base">~27%</td><td class="s-base">~26%</td></tr>
+                <tr><td>o4-mini</td><td class="s-low">~30%</td><td class="s-base">~17%</td></tr>
+                <tr><td>Qwen3-235B (2507)</td><td class="s-base">~28%</td><td class="s-base">~24%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="insight">
+        <span class="insight-icon">⚠️</span>
+        <span>分学科数值均为图表近似读数（误差 ±2pp）。错误分析：27% 数值计算错误，16.5% 数学推理错误，13% 答案不完整。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 05 HLE ─── -->
+  <div class="bm-card theme-cyan" id="bm05">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-num">05</div>
+        <div>
+          <div class="card-title">HLE — Humanity's Last Exam</div>
+          <div class="card-meta">Scale AI · Center for AI Safety</div>
+          <div class="card-links">
+            <a class="link-btn link-arxiv" href="https://arxiv.org/abs/2501.14249" target="_blank">📄 arXiv</a>
+            <a class="link-btn link-gh"    href="https://github.com/centerforaisafety/hle" target="_blank">⌥ GitHub</a>
+            <a class="link-btn link-hf"    href="https://huggingface.co/datasets/cais/hle" target="_blank">🤗 HF Dataset</a>
+            <a class="link-btn link-lb"    href="https://agi.safe.ai" target="_blank">🏆 agi.safe.ai</a>
+          </div>
+        </div>
+      </div>
+      <div class="card-badges">
+        <span class="badge badge-cyan">Accuracy + Calibration</span>
+        <span class="badge badge-green">~2,500 题 · 100+ 学科</span>
+        <span class="badge badge-blue">我们子集: 402 条 (Bio+Chem)</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="info-row">
+        <div class="info-box">
+          <div class="info-label">SOTA (2026-03)</div>
+          <div class="info-value" style="color:#6d28d9">41.6%</div>
+          <div class="info-sub">GPT-5.4 · 全集</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">官方发布榜首</div>
+          <div class="info-value" style="color:#047857">38.3%</div>
+          <div class="info-sub">Gemini 3 Pro</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Claude Opus 4.6 (think)</div>
+          <div class="info-value" style="color:#0891b2">36.7%</div>
+          <div class="info-sub">排名 #4</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">全榜平均</div>
+          <div class="info-value" style="color:#94a3b8">10.1%</div>
+          <div class="info-sub">230 个模型</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="section-label">官方发布排行榜 (agi.safe.ai)</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>模型</th><th>Accuracy</th><th>Calibration Err↓</th></tr></thead>
+              <tbody>
+                <tr class="sota-row"><td class="bold">Gemini 3 Pro</td><td class="s-mid">38.3%</td><td>57.2%</td></tr>
+                <tr><td>GPT-5</td><td class="s-low">25.3%</td><td>50.0%</td></tr>
+                <tr><td>Grok 4</td><td class="s-low">24.5%</td><td>56.4%</td></tr>
+                <tr><td>Gemini 2.5 Pro</td><td class="s-low">21.6%</td><td>72.0%</td></tr>
+                <tr><td>GPT-5-mini</td><td class="s-base">19.4%</td><td>65.0%</td></tr>
+                <tr><td>Claude 4.5 Sonnet</td><td class="s-base">13.7%</td><td>65.0%</td></tr>
+                <tr><td>Gemini 2.5 Flash</td><td class="s-base">12.1%</td><td>80.0%</td></tr>
+                <tr><td>DeepSeek-R1 (纯文本)</td><td class="s-base">8.5%</td><td>73.0%</td></tr>
+                <tr><td>o1</td><td class="s-base">8.0%</td><td>83.0%</td></tr>
+                <tr><td>GPT-4o</td><td class="s-base">2.7%</td><td>89.0%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">扩展排行榜 Top 20 (pricepertoken.com)</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>模型</th><th>HLE Score</th></tr></thead>
+              <tbody>
+                <tr class="sota-row"><td class="rank">1</td><td class="bold">GPT-5.4</td><td class="s-top">41.6%</td></tr>
+                <tr><td class="rank">2</td><td>GPT-5.3 Codex</td><td class="s-top">39.9%</td></tr>
+                <tr><td class="rank">3</td><td>Gemini 3 Pro Preview</td><td class="s-mid">37.2%</td></tr>
+                <tr class="highlight-row"><td class="rank">4</td><td>Claude Opus 4.6 Thinking</td><td class="s-mid">36.7%</td></tr>
+                <tr><td class="rank">5</td><td>GPT-5.2 Pro</td><td class="s-mid">35.4%</td></tr>
+                <tr class="highlight-row"><td class="rank">9</td><td>Claude Sonnet 4.6</td><td class="s-low">30.0%</td></tr>
+                <tr><td class="rank">10</td><td>Kimi K2.5 Thinking</td><td class="s-low">29.4%</td></tr>
+                <tr><td class="rank">12</td><td>Qwen3.5-397B-A17B</td><td class="s-low">27.3%</td></tr>
+                <tr><td class="rank">20</td><td>Grok 4</td><td class="s-low">23.9%</td></tr>
+                <tr><td class="rank">30</td><td>o3</td><td class="s-base">20.0%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="insight">
+        <span class="insight-icon">⚠️</span>
+        <span>我们的 402 条 Bio+Chem 子集，<strong>官方不提供学科级别拆分</strong>。HLE 为 Gated 数据，需授权访问。Calibration Error 越小越好（GPT-4o 89% 意味着极度过度自信）。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 06 Deep-Principle SDE ─── -->
+  <div class="bm-card theme-rose" id="bm06">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-num">06</div>
+        <div>
+          <div class="card-title">Deep-Principle SDE</div>
+          <div class="card-meta">Cornell Gomes Lab · Yuanqi Du / Carla Gomes</div>
+          <div class="card-links">
+            <a class="link-btn link-arxiv" href="https://arxiv.org/abs/2512.15567" target="_blank">📄 arXiv</a>
+            <a class="link-btn link-hf"    href="https://huggingface.co/datasets/deep-principle/science_biology" target="_blank">🤗 HF Bio</a>
+            <a class="link-btn link-hf"    href="https://huggingface.co/datasets/deep-principle/science_chemistry" target="_blank">🤗 HF Chem</a>
+          </div>
+        </div>
+      </div>
+      <div class="card-badges">
+        <span class="badge badge-purple">Accuracy (question-level)</span>
+        <span class="badge badge-green">1,125 题 · 43场景 · 4领域</span>
+        <span class="badge badge-blue">我们子集: ~3,608 条</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="info-row">
+        <div class="info-box">
+          <div class="info-label">SOTA Overall</div>
+          <div class="info-value" style="color:#6d28d9">0.658</div>
+          <div class="info-sub">GPT-5 · 全4领域</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Bio 最高 (近似)</div>
+          <div class="info-value" style="color:#047857">~0.72</div>
+          <div class="info-sub">claude-opus-4.1 / o3</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Chem 最高 (近似)</div>
+          <div class="info-value" style="color:#b45309">~0.62</div>
+          <div class="info-sub">claude-sonnet-4.5</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Claude Sonnet 4.5</div>
+          <div class="info-value" style="color:#ea580c">0.637</div>
+          <div class="info-sub">排名 #2 Overall</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="section-label">整体 Accuracy（全4领域平均）</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>模型</th><th>Overall Avg</th></tr></thead>
+              <tbody>
+                <tr class="sota-row"><td class="bold">GPT-5</td><td class="s-high">0.658</td></tr>
+                <tr class="highlight-row"><td>Claude-Sonnet-4.5</td><td class="s-high">0.637</td></tr>
+                <tr><td>o3</td><td class="s-mid">0.627</td></tr>
+                <tr><td>Grok-4</td><td class="s-mid">0.619</td></tr>
+                <tr class="highlight-row"><td>Claude-Opus-4.1</td><td class="s-mid">0.610</td></tr>
+                <tr><td>DeepSeek-R1</td><td class="s-mid">0.600</td></tr>
+                <tr><td>Grok-3</td><td class="s-low">0.515</td></tr>
+                <tr><td>DeepSeek-V3.1</td><td class="s-low">0.506</td></tr>
+                <tr><td>GPT-4o</td><td class="s-low">0.489</td></tr>
+                <tr class="highlight-row"><td>Claude-Sonnet-4</td><td class="s-low">0.447</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">Biology / Chemistry 分领域（Fig.2b 近似）</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>模型</th><th>Biology</th><th>Chemistry</th></tr></thead>
+              <tbody>
+                <tr class="sota-row"><td class="bold">claude-opus-4.1</td><td class="s-high">~0.72</td><td class="s-mid">~0.54</td></tr>
+                <tr><td>gpt-o3</td><td class="s-high">~0.72</td><td class="s-mid">~0.56</td></tr>
+                <tr class="highlight-row"><td>claude-sonnet-4.5</td><td class="s-high">~0.70</td><td class="s-high">~0.62</td></tr>
+                <tr><td>gpt-5</td><td class="s-mid">~0.68</td><td class="s-mid">~0.58</td></tr>
+                <tr><td>grok-4</td><td class="s-mid">~0.66</td><td class="s-mid">~0.57</td></tr>
+                <tr><td>deepseek-R1</td><td class="s-mid">~0.58</td><td class="s-mid">~0.53</td></tr>
+                <tr><td>deepseek-V3.1</td><td class="s-low">~0.55</td><td class="s-low">~0.41</td></tr>
+                <tr><td>gpt-4o</td><td class="s-low">~0.52</td><td class="s-low">~0.41</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="insight">
+        <span class="insight-icon">💡</span>
+        <span><strong>规律：</strong>推理模型（o3/DeepSeek-R1）在 Chemistry 结构解析（IR/NMR）上提升显著；Biology 中 CRISPR/基因编辑任务，非推理模型（DeepSeek-V3.1）反而更强。SDE-hard 子集 &gt;0.224 即超越 GPT-5-pro。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 07 SciAgentGYM ─── -->
+  <div class="bm-card theme-yellow" id="bm07">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-num">07</div>
+        <div>
+          <div class="card-title">SciAgentGYM</div>
+          <div class="card-meta">Fudan NLP Lab · 2026-02</div>
+          <div class="card-links">
+            <a class="link-btn link-arxiv" href="https://arxiv.org/abs/2602.12984" target="_blank">📄 arXiv</a>
+            <a class="link-btn link-gh"    href="https://github.com/CMarsRover/SciAgentGYM" target="_blank">⌥ GitHub</a>
+          </div>
+        </div>
+      </div>
+      <div class="card-badges">
+        <span class="badge badge-yellow">Success Rate (ReAct)</span>
+        <span class="badge badge-green">4领域 · 1,780工具</span>
+        <span class="badge badge-blue">我们子集: 28条 (Chem+LifeSci)</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="info-row">
+        <div class="info-box">
+          <div class="info-label">SOTA w/ Tools</div>
+          <div class="info-value" style="color:#6d28d9">41.3%</div>
+          <div class="info-sub">GPT-5 · Overall</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Chem SOTA</div>
+          <div class="info-value" style="color:#047857">43.8%</div>
+          <div class="info-sub">GPT-5 · Chemistry</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Life Science SOTA</div>
+          <div class="info-value" style="color:#b45309">32.3%</div>
+          <div class="info-sub">GPT-5 · Life Science</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">工具增益 (LifeSci)</div>
+          <div class="info-value" style="color:#ea580c">+8.4%</div>
+          <div class="info-sub">最大工具收益领域</div>
+        </div>
+      </div>
+
+      <div class="section-label">官方完整成绩（Table 3，w/ Tools）— ★ 为我们子集对应列</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>模型</th><th>Overall</th><th>Physics</th><th>Chemistry ★</th><th>Materials</th><th>Life Sci ★</th></tr></thead>
+          <tbody>
+            <tr class="sota-row"><td class="bold">GPT-5</td><td class="s-top">41.3%</td><td class="s-top">46.3%</td><td class="s-top">43.8%</td><td>28.6%</td><td class="s-low">32.3%</td></tr>
+            <tr><td>Grok-4-1</td><td class="s-mid">40.3%</td><td class="s-top">47.2%</td><td class="s-mid">38.2%</td><td class="s-low">32.4%</td><td class="s-low">30.0%</td></tr>
+            <tr class="highlight-row"><td>Claude-Sonnet-4</td><td class="s-mid">35.9%</td><td class="s-mid">39.4%</td><td class="s-mid">39.5%</td><td>27.0%</td><td class="s-base">25.0%</td></tr>
+            <tr><td>GLM-4.6V (开源)</td><td class="s-low">30.9%</td><td class="s-low">30.9%</td><td class="s-mid">37.5%</td><td>22.2%</td><td class="s-base">18.8%</td></tr>
+            <tr><td>O3</td><td class="s-low">32.0%</td><td class="s-low">35.5%</td><td class="s-mid">37.3%</td><td class="s-low">32.4%</td><td class="s-base">6.5%</td></tr>
+            <tr><td>O4-mini</td><td class="s-low">31.1%</td><td class="s-low">31.2%</td><td class="s-low">35.5%</td><td>30.6%</td><td class="s-base">20.0%</td></tr>
+            <tr><td>Gemini-2.5-Flash</td><td class="s-low">32.7%</td><td class="s-low">38.3%</td><td class="s-low">32.4%</td><td>28.6%</td><td class="s-base">17.2%</td></tr>
+            <tr><td>Gemini-2.5-Pro</td><td class="s-low">32.6%</td><td class="s-low">37.3%</td><td class="s-low">35.1%</td><td>26.5%</td><td class="s-base">18.8%</td></tr>
+            <tr><td>SciAgent-8B (微调)</td><td class="s-low">30.1%</td><td class="s-low">33.0%</td><td class="s-low">35.2%</td><td>9.1%</td><td class="s-low">31.0%</td></tr>
+            <tr><td>GPT-4o</td><td class="s-base">18.7%</td><td class="s-base">21.3%</td><td class="s-base">20.5%</td><td class="s-base">8.6%</td><td class="s-base">16.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="insight">
+        <span class="insight-icon">💡</span>
+        <span><strong>O3 在 Life Science 明显偏弱（6.5%）</strong>，生命科学任务对推理模型更具挑战性。工具调用收益：Life Science 最大（+8.4%），Physics 最小（+2.5%）。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 08 SciPredict ─── -->
+  <div class="bm-card theme-teal" id="bm08">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-num">08</div>
+        <div>
+          <div class="card-title">SciPredict</div>
+          <div class="card-meta">Scale AI + UCLA + UMD + Princeton · 2026-01</div>
+          <div class="card-links">
+            <a class="link-btn link-hf" href="https://huggingface.co/datasets/ScaleAI/SciPredict" target="_blank">🤗 HF Dataset</a>
+          </div>
+        </div>
+      </div>
+      <div class="card-badges">
+        <span class="badge badge-cyan">Accuracy (NBK/BK)</span>
+        <span class="badge badge-green">405 题 · 3领域</span>
+        <span class="badge badge-blue">我们子集: 305条 (Bio203+Chem102)</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="info-row">
+        <div class="info-box">
+          <div class="info-label">SOTA All (NBK)</div>
+          <div class="info-value" style="color:#6d28d9">25.27%</div>
+          <div class="info-sub">Gemini 3-Pro · All Domains</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Chem SOTA (NBK)</div>
+          <div class="info-value" style="color:#047857">26.14%</div>
+          <div class="info-sub">Gemini 3-Pro · Chemistry</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Bio SOTA (NBK)</div>
+          <div class="info-value" style="color:#b45309">25.12%</div>
+          <div class="info-sub">Claude Opus 4.5 · Biology</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">人类专家 (Chem/Bio)</div>
+          <div class="info-value" style="color:#dc2626">8.82% / 23.15%</div>
+          <div class="info-sub">Chemistry 极难！</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="section-label">无背景知识条件（NBK）</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>模型</th><th>Chemistry ★</th><th>Biology ★</th><th>All</th></tr></thead>
+              <tbody>
+                <tr class="sota-row"><td class="bold">Gemini 3-Pro</td><td class="s-high">26.14%</td><td class="s-mid">24.47%</td><td class="s-high">25.27%</td></tr>
+                <tr class="highlight-row"><td>Claude Opus 4.5</td><td class="s-low">15.69%</td><td class="s-high">25.12%</td><td class="s-mid">23.05%</td></tr>
+                <tr class="highlight-row"><td>Claude Sonnet 4.5</td><td class="s-mid">23.86%</td><td class="s-mid">22.66%</td><td class="s-mid">22.55%</td></tr>
+                <tr class="highlight-row"><td>Claude Opus 4.1</td><td class="s-mid">22.55%</td><td class="s-base">20.36%</td><td class="s-mid">22.22%</td></tr>
+                <tr><td>Gemini 3-Flash</td><td class="s-mid">22.88%</td><td class="s-mid">22.33%</td><td class="s-mid">22.22%</td></tr>
+                <tr><td>OpenAI GPT-5.2</td><td class="s-base">18.95%</td><td class="s-base">20.69%</td><td class="s-base">20.58%</td></tr>
+                <tr><td>OpenAI O3</td><td class="s-base">17.32%</td><td class="s-base">18.23%</td><td class="s-base">17.94%</td></tr>
+                <tr><td>DeepSeek V3</td><td class="s-base">16.99%</td><td class="s-base">19.21%</td><td class="s-base">19.18%</td></tr>
+                <tr><td style="color:#dc2626;font-style:italic">人类基线</td><td style="color:#dc2626">8.82%</td><td style="color:#dc2626">23.15%</td><td style="color:#dc2626">20.25%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">有背景知识条件（BK）Top 模型</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>模型</th><th>Chemistry ★</th><th>Biology ★</th><th>All</th></tr></thead>
+              <tbody>
+                <tr class="sota-row"><td class="bold">Gemini 3-Pro</td><td class="s-low">28.43%</td><td class="s-low">27.26%</td><td class="s-high">27.33%</td></tr>
+                <tr class="highlight-row"><td>Claude Opus 4.5</td><td class="s-base">22.88%</td><td class="s-low">27.09%</td><td class="s-high">27.33%</td></tr>
+                <tr class="highlight-row"><td>Claude Sonnet 4.5</td><td class="s-mid">26.80%</td><td class="s-low">28.08%</td><td class="s-low">26.91%</td></tr>
+                <tr><td>Gemini 3-Flash</td><td class="s-base">24.84%</td><td class="s-base">23.97%</td><td class="s-base">23.95%</td></tr>
+                <tr><td>OpenAI GPT-5.2</td><td class="s-base">19.93%</td><td class="s-low">25.78%</td><td class="s-base">22.80%</td></tr>
+                <tr><td>OpenAI O3</td><td class="s-base">18.63%</td><td class="s-base">23.48%</td><td class="s-base">22.14%</td></tr>
+                <tr><td>Gemini 2.5-Pro</td><td class="s-base">20.92%</td><td class="s-base">24.14%</td><td class="s-base">22.88%</td></tr>
+                <tr><td style="color:#dc2626;font-style:italic">人类基线</td><td style="color:#dc2626">9.80%</td><td style="color:#dc2626">23.65%</td><td style="color:#dc2626">20.99%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="insight">
+        <span class="insight-icon">💡</span>
+        <span>★ 我们子集直接对应官方 Chemistry 和 Biology 两列，匹配度最高之一。<strong>Chemistry 人类基线仅 8.82%</strong>——该任务极难，模型超越人类不意味着解决问题。需同时报告 NBK 和 BK 两种条件。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 09 LAB-Bench ─── -->
+  <div class="bm-card theme-indigo" id="bm09">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-num">09</div>
+        <div>
+          <div class="card-title">LAB-Bench</div>
+          <div class="card-meta">FutureHouse · 2024</div>
+          <div class="card-links">
+            <a class="link-btn link-arxiv" href="https://arxiv.org/abs/2407.10362" target="_blank">📄 arXiv</a>
+            <a class="link-btn link-gh"    href="https://github.com/Future-House/LAB-Bench" target="_blank">⌥ GitHub</a>
+            <a class="link-btn link-hf"    href="https://huggingface.co/datasets/futurehouse/lab-bench" target="_blank">🤗 HF Dataset</a>
+          </div>
+        </div>
+      </div>
+      <div class="card-badges">
+        <span class="badge badge-blue">Accuracy / Precision / Coverage</span>
+        <span class="badge badge-green">2,457 题 · 8子任务</span>
+        <span class="badge badge-purple">我们子集: 1,542条 (6纯文本任务)</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="info-row">
+        <div class="info-box">
+          <div class="info-label">人类专家均分</div>
+          <div class="info-value" style="color:#6d28d9">~69%</div>
+          <div class="info-sub">Accuracy 均值 · 各子任务</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">TableQA Precision (Claude 3.5)</div>
+          <div class="info-value" style="color:#047857">0.90</div>
+          <div class="info-sub">唯一超越人类 (0.87) 的情况</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">ProtocolQA SOTA (Accuracy)</div>
+          <div class="info-value" style="color:#b45309">0.53</div>
+          <div class="info-sub">GPT-4o</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">LitQA2 (模型 Accuracy)</div>
+          <div class="info-value" style="color:#ea580c">~0.06</div>
+          <div class="info-sub">低 ≠ 模型差（Coverage 仅 0.12）</div>
+        </div>
+      </div>
+
+      <div class="section-label">官方成绩：Accuracy（correct / total）</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>子任务</th><th>人类专家</th><th>Claude 3.5 Sonnet</th><th>Claude 3 Opus</th><th>GPT-4o</th><th>Gemini 1.5 Pro</th><th>Llama-3-70B</th></tr></thead>
+          <tbody>
+            <tr><td class="bold">LitQA2</td><td style="color:#047857">0.70</td><td class="s-base">0.06</td><td class="s-base">0.06</td><td class="s-low">0.27</td><td class="s-base">0.10</td><td class="s-low">0.35</td></tr>
+            <tr><td class="bold">SuppQA</td><td style="color:#047857">0.85</td><td class="s-base">0.02</td><td class="s-base">0.02</td><td class="s-base">0.13</td><td class="s-base">0.01</td><td class="s-low">0.20</td></tr>
+            <tr class="sota-row"><td class="bold">ProtocolQA</td><td style="color:#047857">0.79</td><td class="s-mid">0.48</td><td class="s-mid">0.52</td><td class="s-mid">0.53</td><td class="s-low">0.47</td><td class="s-low">0.44</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-label">官方成绩：Precision（correct / attempted）</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>子任务</th><th>人类专家</th><th>Claude 3.5 Sonnet</th><th>Claude 3 Opus</th><th>GPT-4o</th><th>Gemini 1.5 Pro</th><th>Llama-3-70B</th></tr></thead>
+          <tbody>
+            <tr><td class="bold">LitQA2</td><td style="color:#047857">0.76</td><td class="s-low">0.47</td><td class="s-low">0.43</td><td class="s-low">0.46</td><td class="s-low">0.44</td><td class="s-low">0.38</td></tr>
+            <tr><td class="bold">SuppQA</td><td style="color:#047857">0.86</td><td class="s-mid">0.75</td><td class="s-mid">0.59</td><td class="s-low">0.47</td><td class="s-base">0.32</td><td class="s-base">0.27</td></tr>
+            <tr class="sota-row"><td class="bold">ProtocolQA</td><td style="color:#047857">0.87</td><td class="s-mid">0.66</td><td class="s-mid">0.62</td><td class="s-mid">0.56</td><td class="s-mid">0.58</td><td class="s-low">0.49</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-label">DbQA / SeqQA 部分子任务 Precision（选摘）</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>子任务</th><th>人类专家</th><th>Claude 3.5 Sonnet</th><th>GPT-4o</th><th>Gemini 1.5</th></tr></thead>
+          <tbody>
+            <tr><td>ORF-transeff (SeqQA)</td><td style="color:#047857">0.75</td><td class="s-top">0.92 ▲超人类</td><td class="s-mid">0.66</td><td class="s-mid">0.67</td></tr>
+            <tr><td>ORF-seq-AAseq (SeqQA)</td><td style="color:#047857">0.88</td><td class="s-high">0.89 ≈人类</td><td class="s-low">0.50</td><td class="s-mid">0.67</td></tr>
+            <tr><td>Mouse tumor gene sets (DbQA)</td><td style="color:#047857">1.00</td><td class="s-mid">0.73</td><td class="s-mid">0.59</td><td class="s-high">0.76</td></tr>
+            <tr><td>miRNA targets (DbQA)</td><td style="color:#047857">1.00</td><td class="s-base">0.00</td><td class="s-base">0.30</td><td class="s-base">0.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="insight">
+        <span class="insight-icon">💡</span>
+        <span>LAB-Bench 允许模型弃权，因此 <strong>Accuracy = Precision × Coverage</strong>，<strong>三项指标缺一不可</strong>。Claude 3.5 Sonnet 在 LitQA2 大量弃权（Coverage 0.12）导致 Accuracy 极低，但 Precision 达 0.47，说明有把握时较准确。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 10 BioProBench ─── -->
+  <div class="bm-card theme-fuchsia" id="bm10">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="card-num">10</div>
+        <div>
+          <div class="card-title">BioProBench</div>
+          <div class="card-meta">YuyangSunshine · 4子任务全面评测</div>
+          <div class="card-links">
+            <a class="link-btn link-arxiv" href="https://arxiv.org/abs/2505.07889" target="_blank">📄 arXiv</a>
+            <a class="link-btn link-gh"    href="https://github.com/YuyangSunshine/bioprotocolbench" target="_blank">⌥ GitHub</a>
+          </div>
+        </div>
+      </div>
+      <div class="card-badges">
+        <span class="badge badge-purple">PQA/ORD/ERR/GEN · 4子任务</span>
+        <span class="badge badge-green">4,333条 · 16生物子领域</span>
+        <span class="badge badge-orange">13个模型对比</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="info-row">
+        <div class="info-box">
+          <div class="info-label">PQA SOTA (Accuracy)</div>
+          <div class="info-value" style="color:#6d28d9">70.27%</div>
+          <div class="info-sub">Gemini-2.5-pro-exp</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">ORD SOTA (Exact Match)</div>
+          <div class="info-value" style="color:#047857">51.80%</div>
+          <div class="info-sub">Gemini-2.5-pro-exp</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">ERR SOTA (F1)</div>
+          <div class="info-value" style="color:#b45309">0.6403</div>
+          <div class="info-sub">DeepSeek-R1</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">GEN SOTA (Step Recall)</div>
+          <div class="info-value" style="color:#c026d3">0.4280</div>
+          <div class="info-sub">Claude-3.7-sonnet</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="section-label">PQA — Protocol Question Answering</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>模型</th><th>Accuracy</th><th>Brier↓</th></tr></thead>
+              <tbody>
+                <tr class="sota-row"><td class="rank">1</td><td class="bold">Gemini-2.5-pro-exp</td><td class="s-high">70.27%</td><td>0.1949</td></tr>
+                <tr><td class="rank">2</td><td>Deepseek-R1</td><td class="s-mid">67.83%</td><td>0.1965</td></tr>
+                <tr><td class="rank">3</td><td>Deepseek-V3</td><td class="s-mid">66.58%</td><td>0.2172</td></tr>
+                <tr><td class="rank">4</td><td>o3-mini</td><td class="s-mid">65.67%</td><td>0.2665</td></tr>
+                <tr><td class="rank">5</td><td>Qwen2.5-72b</td><td class="s-mid">65.30%</td><td>0.2624</td></tr>
+                <tr class="highlight-row"><td class="rank">6</td><td>Claude-3.7-sonnet</td><td class="s-low">63.90%</td><td>0.2454</td></tr>
+                <tr><td class="rank">9</td><td>GPT-4o</td><td class="s-low">63.50%</td><td>0.2770</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section-label" style="margin-top:10px">ORD — Step Ordering</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>模型</th><th>Exact Match</th><th>Kendall τ</th></tr></thead>
+              <tbody>
+                <tr class="sota-row"><td class="rank">1</td><td class="bold">Gemini-2.5-pro-exp</td><td class="s-high">51.80%</td><td class="s-top">0.8104</td></tr>
+                <tr class="highlight-row"><td class="rank">2</td><td>Claude-3.7-sonnet</td><td class="s-mid">47.81%</td><td class="s-high">0.7336</td></tr>
+                <tr><td class="rank">3</td><td>Deepseek-R1</td><td class="s-mid">45.96%</td><td class="s-high">0.7453</td></tr>
+                <tr><td class="rank">4</td><td>QwQ-32b</td><td class="s-mid">44.47%</td><td class="s-mid">0.7047</td></tr>
+                <tr><td class="rank">7</td><td>GPT-4o</td><td class="s-low">42.94%</td><td class="s-mid">0.6268</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">ERR — Error Correction</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#(F1)</th><th>模型</th><th>Accuracy</th><th>F1</th></tr></thead>
+              <tbody>
+                <tr class="sota-row"><td class="rank">1</td><td class="bold">Deepseek-R1</td><td class="s-low">62.92%</td><td class="s-high">0.6403</td></tr>
+                <tr><td class="rank">2</td><td>Gemini-2.5-pro-exp</td><td class="s-high">64.83%</td><td class="s-low">0.5927</td></tr>
+                <tr><td class="rank">3</td><td>QwQ-32b</td><td class="s-low">63.00%</td><td class="s-low">0.5941</td></tr>
+                <tr><td class="rank">4</td><td>GPT-4o (Prec⬆)</td><td class="s-low">62.67%</td><td class="s-low">0.5011</td></tr>
+                <tr class="highlight-row"><td class="rank">8</td><td>Claude-3.7-sonnet</td><td class="s-low">60.93%</td><td class="s-low">0.4621</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="section-label" style="margin-top:10px">GEN — Protocol Generation</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>模型</th><th>Step Recall</th><th>METEOR</th></tr></thead>
+              <tbody>
+                <tr class="sota-row highlight-row"><td class="rank">1</td><td class="bold">Claude-3.7-sonnet</td><td class="s-mid">0.4280</td><td class="s-top">24.78</td></tr>
+                <tr><td class="rank">2</td><td>Deepseek-V3</td><td class="s-low">0.3984</td><td class="s-high">24.51</td></tr>
+                <tr><td class="rank">3</td><td>GPT-4o</td><td class="s-low">0.3785</td><td class="s-high">24.66</td></tr>
+                <tr><td class="rank">5</td><td>Gemini-2.5-pro-exp</td><td class="s-low">0.3704</td><td class="s-high">24.48</td></tr>
+                <tr><td class="rank">8</td><td>Deepseek-R1</td><td class="s-low">0.3491</td><td class="s-mid">23.85</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label">各子任务 SOTA 总结</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>子任务</th><th>主指标</th><th>SOTA 模型</th><th>成绩</th></tr></thead>
+          <tbody>
+            <tr><td class="bold">PQA</td><td>Accuracy</td><td>Gemini-2.5-pro-exp</td><td class="s-high">70.27%</td></tr>
+            <tr><td class="bold">ORD</td><td>Exact Match</td><td>Gemini-2.5-pro-exp</td><td class="s-mid">51.80%</td></tr>
+            <tr><td class="bold">ORD</td><td>Kendall's τ</td><td>Gemini-2.5-pro-exp</td><td class="s-high">0.8104</td></tr>
+            <tr><td class="bold">ERR</td><td>F1</td><td>DeepSeek-R1</td><td class="s-mid">0.6403</td></tr>
+            <tr><td class="bold">ERR</td><td>Accuracy</td><td>Gemini-2.5-pro-exp</td><td class="s-mid">64.83%</td></tr>
+            <tr class="sota-row"><td class="bold">GEN</td><td>Step Recall</td><td>Claude-3.7-sonnet</td><td class="s-mid">0.4280</td></tr>
+            <tr class="sota-row"><td class="bold">GEN</td><td>METEOR</td><td>Claude-3.7-sonnet</td><td class="s-high">24.78</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="insight">
+        <span class="insight-icon">💡</span>
+        <span><strong>Claude-3.7-sonnet 在 GEN 任务上独占鳌头</strong>（Step Recall 最高），这是生成实验方案的任务。Gemini-2.5-pro 在 PQA/ORD 最强，DeepSeek-R1 在 ERR（错误识别）F1 最优。各子任务评分逻辑差异大，需分开对比。</span>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<div class="footer">
+  数据整理自各 Benchmark 官方论文 / 排行榜 · 截至 2026-03-19<br>
+  仅供内部参考，部分分学科数据为图表近似读数（±2pp）
+</div>
+
+<script>
+  const sections = document.querySelectorAll('.bm-card[id]');
+  const pills = document.querySelectorAll('.nav-pill');
+
+  function updateNav() {
+    let current = '';
+    sections.forEach(s => {
+      if (s.getBoundingClientRect().top < 120) current = s.id;
+    });
+    pills.forEach(p => {
+      p.classList.toggle('active', p.getAttribute('href') === '#' + current);
+    });
+  }
+
+  window.addEventListener('scroll', updateNav, { passive: true });
+
+  pills.forEach(p => {
+    p.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(p.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
